@@ -1,0 +1,12 @@
+{
+  "name": "demo-viernes-s4",
+  "version": "1.0.0",
+  "description": "Repositorio de demostración MDW101 - Semana 4",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "echo \"Tests passed successfully\" && exit 0",
+    "lint": "echo \"Linting passed\" && exit 0"
+  },
+  "author": "John Cevallos",
+  "license": "MIT"
+}

@@ -1,0 +1,68 @@
+# ============================================
+# Workflow: CI
+# MDW101 - Semana 4: GitHub Actions Demo
+# ============================================
+
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Mostrar información del sistema
+        run: |
+          echo "🖥️ Sistema: $(uname -a)"
+          echo "📦 Node: $(node --version)"
+          echo "📦 npm: $(npm --version)"
+
+      - name: Instalar dependencias
+        run: npm install --prefer-offline --no-audit || true
+
+      - name: Ejecutar tests
+        run: npm test
+
+      - name: Verificar estructura
+        run: |
+          echo "📁 Verificando estructura del proyecto..."
+          ls -la
+          echo ""
+          echo "📁 Contenido de src/:"
+          ls -la src/
+          echo ""
+          echo "✅ Estructura verificada correctamente"
+
+  lint:
+    name: Lint Check
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+        
+      - name: Verificar archivos
+        run: |
+          echo "🔍 Buscando archivos con problemas..."
+          
+          # Buscar TODOs (solo informativo, no falla)
+          echo ""
+          echo "📋 TODOs encontrados:"
+          grep -r "TODO" --include="*.js" src/ || echo "  Ninguno encontrado ✅"
+          
+          echo ""
+          echo "✅ Verificación de lint completada"

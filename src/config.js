@@ -10,7 +10,7 @@ const config = {
         author: 'John Cevallos'
     },
     tasks: {
-        maxTasks: 100,
+        maxTasks: 500,
         defaultPriority: 'medium',
         priorities: ['low', 'medium', 'high', 'urgent']
     },
